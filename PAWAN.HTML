@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivang Battery & Inverter Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+min-height:100vh;
+padding:20px;
+color:white;
+}
+
+.header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.header h1{
+font-size:40px;
+color:#00e5ff;
+}
+
+.header p{
+color:#cbd5e1;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,229,255,0.15);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h3{
+color:#00e5ff;
+margin-bottom:10px;
+}
+
+.card span{
+font-size:30px;
+font-weight:bold;
+}
+
+.form-box{
+background:white;
+padding:25px;
+border-radius:20px;
+color:black;
+margin-bottom:30px;
+}
+
+.form-box h2{
+margin-bottom:15px;
+color:#0f172a;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#00bcd4;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#0097a7;
+}
+
+.table-box{
+background:white;
+padding:20px;
+border-radius:20px;
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+color:black;
+}
+
+th{
+background:#00bcd4;
+color:white;
+padding:12px;
+}
+
+td{
+padding:10px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+.footer{
+text-align:center;
+margin-top:25px;
+color:#cbd5e1;
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>🔋 Shivang Battery & Inverter Shop</h1>
+<p>Smart Shop Management Dashboard</p>
+</div>
+
+<div class="dashboard">
+
+<div class="card">
+<h3>Total Products</h3>
+<span id="products">0</span>
+</div>
+
+<div class="card">
+<h3>Total Quantity</h3>
+<span id="quantity">0</span>
+</div>
+
+<div class="card">
+<h3>Total Sales</h3>
+<span>₹ <span id="sales">0</span></span>
+</div>
+
+</div>
+
+<div class="form-box">
+
+<h2>Add New Product</h2>
+
+<input type="text" id="product" placeholder="Battery / Inverter Name">
+
+<input type="number" id="price" placeholder="Price">
+
+<input type="number" id="qty" placeholder="Quantity">
+
+<button onclick="addProduct()">
+➕ Add Product
+</button>
+
+</div>
+
+<div class="table-box">
+
+<table>
+
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody id="tableBody">
+</tbody>
+
+</table>
+
+</div>
+
+<div class="footer">
+© 2026 Shivang Battery & Inverter Shop
+</div>
+
+<script>
+
+let totalProducts=0;
+let totalQty=0;
+let totalSales=0;
+
+function addProduct(){
+
+let product=document.getElementById("product").value;
+let price=parseFloat(document.getElementById("price").value);
+let qty=parseInt(document.getElementById("qty").value);
+
+if(product=="" || isNaN(price) || isNaN(qty)){
+alert("Please Fill All Fields");
+return;
+}
+
+let total=price*qty;
+
+let row=
+`<tr>
+<td>${product}</td>
+<td>₹${price}</td>
+<td>${qty}</td>
+<td>₹${total}</td>
+</tr>`;
+
+document.getElementById("tableBody").innerHTML+=row;
+
+totalProducts++;
+totalQty+=qty;
+totalSales+=total;
+
+document.getElementById("products").innerText=totalProducts;
+document.getElementById("quantity").innerText=totalQty;
+document.getElementById("sales").innerText=totalSales;
+
+document.getElementById("product").value="";
+document.getElementById("price").value="";
+document.getElementById("qty").value="";
+}
+
+</script>
+
+</body>
+</html>
